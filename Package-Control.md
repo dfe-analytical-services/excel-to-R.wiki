@@ -22,8 +22,9 @@ The link above covers how to install and run Renv, so this wiki is provided more
   - Several options here:
   1) install.packages within the environment. 
   2) use the renv install.packages version
-  3) Review the lockfile and update it to use the correct version of the package
-  4) ***Nuclear option***: Delete the renv folder, transfer an older version of the renv folder to your system and attempt to do renv::restore().
+  3) run 'Sys.setenv(no_proxy="*")' to override any proxy settings blocking the installation
+  4) Review the lockfile and update it to use the correct version of the package
+  5) ***Nuclear option***: Delete the renv folder, transfer an older version of the renv folder to your system and attempt to do renv::restore().
 
 - Repo length: renv can be temperamental when it comes to long filenames. If you have your project nested within 5 or 6 sub-folders, it is entirely possible that installation is failing/renv is failing because the filepath is above 256 characters. Move your repo to somewhere higher up in the C: drive!
 
