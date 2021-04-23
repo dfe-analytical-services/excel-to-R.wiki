@@ -22,7 +22,7 @@ The link above covers how to install and run Renv, so this wiki is provided more
   - Several options here:
   1) install.packages within the environment. 
   2) use the renv install.packages version
-  3) run 'Sys.setenv(no_proxy="*")' to override any proxy settings blocking the installation
+  3) run `Sys.setenv(no_proxy="*")` to override any proxy settings blocking the installation
   4) Review the lockfile and update it to use the correct version of the package
   5) ***Nuclear option***: Delete the renv folder, transfer an older version of the renv folder to your system and attempt to do renv::restore().
 
