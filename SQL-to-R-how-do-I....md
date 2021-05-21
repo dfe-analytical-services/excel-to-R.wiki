@@ -26,7 +26,7 @@ REMEMBER: R is case sensitive, so all references to column names/entries need to
 |--|--|
 |`WHERE ColA IS NULL`|`%>% filter(is.na(ColA))`|
 |`WHERE ColB IS NOT NULL`|`%>% filter(!is.na(ColB))`|
-|`WHERE ColA = x OR ColB = y`|`%>% filter (ColA == x | ColB ==y)`|
+|`WHERE ColA = x OR ColB = y`|`%>% filter (ColA == x \| ColB ==y)`|
 |`WHERE ColA = x AND ColB = y`|`%>% filter (ColA == x & ColB ==y)`|
 |`WHERE ColA <> x AND ColB <> y`|`%>% subset(!(ColA == x & ColB ==y))`|
 |`WHERE ColA in ('x', 'y', 'z')`|`%>% filter(ColA %in% c("x","y","z")`|
