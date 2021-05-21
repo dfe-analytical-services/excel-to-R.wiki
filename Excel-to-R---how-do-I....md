@@ -21,7 +21,7 @@ R comes in with a built-in dataset called "iris". We include examples applied to
 | CountIFs (count of occurences of each entry in column) | `dfname %>% count(fieldname)` |Count the number of species if they have a petal length >1.5 <br/><br/> `iris %>% filter(Petal.Length > 1.5 ) %>% group_by(Species) %>% count()`|
 | Sum a column  | `sum(dfname$fieldname)` |
 | SUMIF || Sum petal width of species if sepal width <`3`<br/><br/> `iris %>% filter(Sepal.Width <3) %>% group_by(Species) %>% summarise(Petal.Width = sum(Petal.Width))`|
-| VLOOKUP || Lookup to a table called "lookup" which has a list of species <br/><br/> `iris %>%  left_join(lookup, by.x="Species", by.y ="plant_species")`|
+| VLOOKUP || Lookup to a table called "lookup" which has a list of species <br/><br/> `iris %>%  left_join(lookup, by =c("Species"="plant_species")`|
 |Arrange / sort in order| `arrange(fieldname)`<br/><br/>`arrange(match(band,c("IL","OL","F","R")) # specific order for fieldname band`|Order dataset by descending petal width <br/><br/>  `iris %>% arrange(desc(Petal.Width))` |
 |Maximum of data values in a given <em>row</em>|`pmax(fieldname1,fieldname2,fieldname3)`|
 |Pivot |`pivot_longer()` "lengthens" data, increasing the number of rows and decreasing the number of columns. <br/><br/>The inverse transformation is `pivot_wider()`.|
