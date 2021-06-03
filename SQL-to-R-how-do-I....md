@@ -17,7 +17,10 @@ REMEMBER: R is case sensitive, so all references to column names/entries need to
 |`CONCAT(LEA, ESTAB) AS LAESTAB`|`%>% mutate(LAESTAB = paste0(LEA, ESTAB))`|
 |`SELECT COUNT(*) FROM TABLE`|`table %>% nrow()`|
 |`SELECT COUNT(ColA) FROM TABLE`|`table %>% count(colA)`|
-
+|`SELECT Date_column = CONVERT(DATE, Date_column) FROM TABLE`|`table %>% mutate(Date_column = as.Date(Date_column))`|
+|`SELECT Number_column = CONVERT(INT, Number_column ) FROM TABLE`|`table %>% mutate(Number_column = as.numeric(Number_column))`|
+|`SELECT String_column = CONVERT(VARCHAR, String_column ) FROM TABLE`|`table %>% mutate(String_column = as.character(String_column))`|
+|`DROP TableA` | `rm(TableA)`|
 
 
 ## SQL filters in R
@@ -30,6 +33,13 @@ REMEMBER: R is case sensitive, so all references to column names/entries need to
 |`WHERE ColA = x AND ColB = y`|`%>% filter (ColA == x & ColB ==y)`|
 |`WHERE ColA <> x AND ColB <> y`|`%>% subset(!(ColA == x & ColB ==y))`|
 |`WHERE ColA in ('x', 'y', 'z')`|`%>% filter(ColA %in% c("x","y","z")`|
+
+
+## Cube and rollup in R
+
+Using the data.table package, we can recreate cube and rollup SQL commands in R.
+
+[This blog](https://www.r-bloggers.com/2019/03/creating-blazing-fast-pivot-tables-from-r-with-data-table-now-with-subtotals-using-grouping-sets/) has some great examples on how you can do this in R.
 
 
 
