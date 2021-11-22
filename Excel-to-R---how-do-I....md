@@ -24,7 +24,7 @@ R comes in with a built-in dataset called "iris". We include examples applied to
 | VLOOKUP || Lookup to a table called "lookup" which has a list of species <br/><br/> `iris %>%  left_join(lookup, by =c("Species"="plant_species")`|
 |Arrange / sort in order| `arrange(fieldname)`<br/><br/>`arrange(match(band,c("IL","OL","F","R")) # specific order for fieldname band`|Order dataset by descending petal width <br/><br/>  `iris %>% arrange(desc(Petal.Width))` |
 |Maximum of data values in a given <em>row</em>|`pmax(fieldname1,fieldname2,fieldname3)`|
-|Pivot |`pivot_longer()` "lengthens" data, increasing the number of rows and decreasing the number of columns. <br/><br/>The inverse transformation is `pivot_wider()`.|
+|Pivot |`pivot_longer()` "lengthens" data, increasing the number of rows and decreasing the number of columns. <br/><br/>The inverse transformation is `pivot_wider()`. <br/><br/> e.g `earnings_wide_alt = earnings_model_outputs %>% pivot_wider(x_master_ano_id, names_from = "YEARS_SINCE_SRDD", values_from = "UK_EARNINGS")` #|
 |Rename columns |`rename(new_field_name = "current_field_name") # current field name must be in quote marks`|
 |Convert data to numeric format | e.g. `transform(fieldname = as.numeric(fieldname))` |
 | Bind rows from different dataframes  |bind_rows, rbind <br/>e.g. `df1 <- df1 %>%  bind_rows(df2)`<br/>  note that fields must have same names in order to "bind"|
