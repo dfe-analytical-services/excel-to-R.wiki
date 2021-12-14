@@ -40,7 +40,8 @@ R comes in with a built-in dataset called "iris". We include examples applied to
 |Replace NA with zero|`replace(., is.na(.), 0)`|
 |Drop all rows with NA in particular column|`drop_na(fieldname)`|
 |Merge/join (note: you can use left_join / right_join etc instead of merge)|Inner join: `merge(x = df1, y = df2, by = "CustomerId") #Return only the rows in which the left table have matching keys in the right table.` <br/><br/> Outer join: `merge(x = df1, y = df2, by = "CustomerId", all = TRUE) #Returns all rows from both tables, join records from the left which have matching keys in the right table.`<br/><br/>  Left outer:` merge(x = df1, y = df2, by = "CustomerId", all.x = TRUE) #Return all rows from the left table, and any rows with matching keys from the right table.`<br/><br/> Right outer: `merge(x = df1, y = df2, by = "CustomerId", all.y = TRUE) #Return all rows from the right table, and any rows with matching keys from the left table.` <br/><br/>Cross join: `merge(x = df1, y = df2, by = NULL)`|
-|Write to CSV|e.g.`write_csv(df_name, "school_estate/data/CMM.csv")`<br/>|
+|Read from/Write to CSV|e.g.`read_csv("school_estate/data/CMM.csv")`, `write_csv(df_name, "school_estate/data/CMM.csv")`<br/>|
+|Read from/Write to RDs|e.g.`borrower_status_table=readRDS("W:/HEA-SLR-TEAM/Earnings model development/Datasets for models/2021-08-05_borrower_status_table.RDs")`, `saveRDS(borrower_status_table,paste0(historic_earnings_outputs_filepath,"/",date,"_borrower_status_table.Rds"))`<br/>|
 
 <h2>Useful other links / resources to consider:</h2>
 
